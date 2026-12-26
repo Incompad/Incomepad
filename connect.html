@@ -1,15 +1,136 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Let's Connect | InCompAd</title><meta name="description" content="Contact InCompAd for outsourced finance, UAE tax, startup consultation, virtual CFO, audit and US company services."><meta property="og:title" content="Let's Connect | InCompAd"><meta property="og:description" content="Contact InCompAd for outsourced finance, UAE tax, startup consultation, virtual CFO, audit and US company services."><meta property="og:type" content="website"><meta name="theme-color" content="#060928">
+<title>Let's Connect | InCompAd</title><meta name="description" content="Book a free 30-minute introduction and consultation with InCompAd, or send us a message."><meta property="og:title" content="Let's Connect | InCompAd"><meta property="og:description" content="Book a free 30-minute introduction and consultation with InCompAd, or send us a message."><meta property="og:type" content="website"><meta name="theme-color" content="#060928">
 <link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"><link rel="canonical" href="https://www.incompad.com/connect"><meta property="og:url" content="https://www.incompad.com/connect"><link rel="stylesheet" href="/style.css"></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Caveat:wght@600;700&family=Patrick+Hand&display=swap" rel="stylesheet"><link rel="canonical" href="https://www.incompad.com/connect"><meta property="og:url" content="https://www.incompad.com/connect"><link rel="stylesheet" href="/style.css"></head><body>
 <div class="topbar"><div class="wrap">Serving businesses in the <b>USA</b> &middot; <b>UAE</b> &middot; <b>UK</b> &middot; <b>India</b></div></div>
 <header class="site"><div class="wrap bar"><a class="logo" href="/"><img class="mark" src="/assets/logo-mark.png" alt="" width="20" height="42"><img class="word" src="/assets/logo-word.png" alt="InCompAd" width="150" height="32"></a>
 <button class="burger" aria-label="Menu" aria-expanded="false" onclick="var h=this.closest('header');var o=h.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
 <nav><a href="/">Home</a><a href="/about">About</a><a href="/services">Services</a><a href="/blog/">Blogs</a><a href="/faqs">FAQs</a><a class="btn sm" href="/connect">Let's Grow</a></nav></div></header>
-<main><section class="phead"><div class="wrap"><span class="eyebrow">Contact</span><h1>Let's connect</h1><p>Tell us about your business and what you need. We will get back to you.</p></div></section><section class="freebar"><div class="wrap"><div class="free"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><b>Your first 30 minutes are on us.</b><span>Book a complimentary introduction and consultation. We will learn about your business, answer your questions and outline how we can help, with no obligation.</span></div></div></div></section><section><div class="wrap split cform"><form method="POST" action="https://formspree.io/f/xbgyqdad"><label>Name<input name="name" required></label><label>Email<input type="email" name="email" required></label><label>Company<input name="company"></label>
+<main><section class="phead"><div class="wrap"><span class="eyebrow">Contact</span><h1>Let's connect</h1><p>Pick a day for your free 30-minute call, or send us a message.</p></div></section><script>document.documentElement.classList.add('js')</script>
+<section class="freebar"><div class="wrap"><div class="free"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div><b>Your first 30 minutes are on us.</b><span>Book a complimentary introduction and consultation. We will learn about your business, answer your questions and outline how we can help, with no obligation.</span></div></div></div></section>
+<section class="book"><div class="wrap bookgrid">
+<div class="notebook">
+<div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="nb-top"><span class="scribble">Pick a day for your free 30-minute call</span>
+<div class="monthnav"><button type="button" id="prev" aria-label="Previous month">&lsaquo;</button><h2 id="monthTitle" class="marker" aria-live="polite"></h2><button type="button" id="next" aria-label="Next month">&rsaquo;</button></div></div>
+<div class="cal"><div class="wd" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span class="off">Sun</span></div><div id="days" class="days"></div></div>
+<p class="hours">Monday to Saturday, 11:00 AM to 6:00 PM IST. Sundays closed.</p>
+
+<div class="panel" id="panel">
+<p class="picked">Your pick: <b id="pickedText"></b> <button type="button" id="change" class="linkbtn">Change date</button></p>
+<form id="bookForm" action="https://formspree.io/f/xbgyqdad" method="POST">
+<input type="hidden" name="_subject" value="Free 30-minute consultation request">
+<input type="hidden" name="request_type" value="Booking request">
+<input type="hidden" name="preferred_date" id="fDate"><input type="hidden" name="preferred_time_ist" id="fTime"><input type="hidden" name="client_timezone" id="fTz"><input type="hidden" name="client_local_time" id="fLocal"><input type="hidden" name="summary" id="fSummary">
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+<noscript><label>Preferred date<input type="date" name="preferred_date_manual" required></label><label>Preferred time (IST)<select name="preferred_time_manual"><option>11:00 AM</option><option>12:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option></select></label></noscript>
+<label>Your time zone<select id="tz"></select></label>
+<fieldset class="slots"><legend>Choose a time</legend><div id="slots" class="slotgrid"></div></fieldset>
+<div class="two"><label>Name<input name="name" required autocomplete="name"></label><label>Email<input type="email" name="email" required autocomplete="email"></label></div>
+<div class="two"><label>Phone or WhatsApp<input name="phone" autocomplete="tel"></label><label>Company<input name="company" autocomplete="organization"></label></div>
 <label>I am interested in<select name="service"><option>Outsourced Finance Function</option><option>UAE VAT &amp; Corporate Tax Filing</option><option>Startup Consultation</option><option>Virtual CFO Services</option><option>Financial Services</option><option>Audit &amp; Assurance</option><option>Income Tax Returns</option><option>US Company Formation</option><option>IRS Compliance</option><option>Due Diligence &amp; Fraud Detection</option><option>Others</option><option>Not sure yet</option></select></label>
-<label>Message<textarea name="message" rows="5" required></textarea></label><button class="btn" type="submit">Send message</button></form>
-<aside class="card inc"><h3>Other ways to reach us</h3><ul class="ticks flat"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span><a href="mailto:usa@agcoindia.com">usa@agcoindia.com</a></span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>USA &middot; UAE &middot; UK &middot; India</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>We aim to reply within one business day.</span></li></ul></aside></div></section></main>
+<label>Anything we should know? (optional)<textarea name="message" rows="3"></textarea></label>
+<button class="btn" type="submit">Request my free call</button>
+<p class="fine">We will confirm your slot by email. The request is not a confirmed booking until we reply.</p>
+</form>
+<div class="thanks" id="thanks" hidden><span class="marker">Thank you!</span><p id="thanksText"></p></div>
+</div>
+
+<p class="alt">Prefer to just send a message? <button type="button" id="msgToggle" class="linkbtn">Write to us</button></p>
+<form id="msgForm" action="https://formspree.io/f/xbgyqdad" method="POST">
+<input type="hidden" name="_subject" value="Website message"><input type="hidden" name="request_type" value="Message">
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+<div class="two"><label>Name<input name="name" required></label><label>Email<input type="email" name="email" required></label></div>
+<label>Message<textarea name="message" rows="4" required></textarea></label>
+<button class="btn" type="submit">Send message</button>
+<div class="thanks" id="msgThanks" hidden><span class="marker">Message sent!</span><p>Thank you. We will get back to you soon.</p></div>
+</form>
+</div>
+<aside class="card inc"><h3>Other ways to reach us</h3><ul class="ticks flat"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span><a href="mailto:usa@agcoindia.com">usa@agcoindia.com</a></span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>USA &middot; UAE &middot; UK &middot; India</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>Mon to Sat, 11 AM to 6 PM IST</span></li></ul></aside>
+</div></section>
+<script>
+(function(){
+var IST='Asia/Kolkata',DAY=864e5;
+var $=function(i){return document.getElementById(i)};
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function istToday(){var p=new Intl.DateTimeFormat('en-CA',{timeZone:IST,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-').map(Number);return new Date(Date.UTC(p[0],p[1]-1,p[2]))}
+var today=istToday(),minD=new Date(today.getTime()+DAY),y0=today.getUTCFullYear(),m0=today.getUTCMonth(),maxD=new Date(Date.UTC(y0,m0+2,0));
+var view=0,sel=null,tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||IST;
+var monthFmt=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
+var longFmt=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+function iso(d){return d.toISOString().slice(0,10)}
+function render(){
+ var first=new Date(Date.UTC(y0,m0+view,1)),n=new Date(Date.UTC(y0,m0+view+1,0)).getUTCDate(),lead=(first.getUTCDay()+6)%7,h='';
+ $('monthTitle').textContent=monthFmt.format(first);
+ $('prev').disabled=view===0;$('next').disabled=view===1;
+ for(var i=0;i<lead;i++)h+='<span class="blank"></span>';
+ for(var d=1;d<=n;d++){var dt=new Date(Date.UTC(y0,m0+view,d)),dis=dt<minD||dt>maxD||dt.getUTCDay()===0,on=sel&&iso(sel)===iso(dt);
+  h+='<button type="button" class="day'+(on?' on':'')+'" data-d="'+iso(dt)+'"'+(dis?' disabled':'')+' aria-label="'+longFmt.format(dt)+(dis?' (unavailable)':'')+'" aria-pressed="'+(!!on)+'"><span>'+d+'</span></button>'}
+ $('days').innerHTML=h;
+ if(sel){var b=$('days').querySelector('[data-d="'+iso(sel)+'"]');if(b)pen(b,true)}
+}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function pen(btn,instant){
+ var old=$('days').querySelectorAll('.pen');for(var i=0;i<old.length;i++)old[i].remove();
+ var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 100 100');svg.setAttribute('class','pen');svg.setAttribute('aria-hidden','true');
+ var N=44,turns=rnd(1.08,1.18),a0=rnd(3.3,4.4),rx=rnd(38,42),ry=rnd(34,38),p1=rnd(0,6),p2=rnd(0,6),pts=[];
+ for(var k=0;k<=N;k++){var t=k/N,a=a0+t*turns*2*Math.PI,wob=1+0.035*Math.sin(a*2+p1)+0.025*Math.sin(a*3+p2),grow=0.95+0.1*t;
+  pts.push([50+Math.cos(a)*rx*wob*grow,50+Math.sin(a)*ry*wob*grow])}
+ var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+ for(var j=0;j<pts.length-1;j++){var p0=pts[Math.max(0,j-1)],pa=pts[j],pb=pts[j+1],pc=pts[Math.min(pts.length-1,j+2)];
+  d+='C'+(pa[0]+(pb[0]-p0[0])/6).toFixed(1)+' '+(pa[1]+(pb[1]-p0[1])/6).toFixed(1)+' '+(pb[0]-(pc[0]-pa[0])/6).toFixed(1)+' '+(pb[1]-(pc[1]-pa[1])/6).toFixed(1)+' '+pb[0].toFixed(1)+' '+pb[1].toFixed(1)}
+ var path=document.createElementNS(NS,'path');path.setAttribute('d',d);svg.appendChild(path);btn.appendChild(svg);
+ var len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=(instant||reduce)?0:len;
+ if(!instant&&!reduce){path.getBoundingClientRect();path.style.transition='stroke-dashoffset .7s cubic-bezier(.45,.05,.25,1)';path.style.strokeDashoffset=0}
+}
+var zones=[['Asia/Kolkata','India (IST)'],['Asia/Dubai','UAE (GST)'],['Europe/London','UK'],['America/New_York','US Eastern'],['America/Chicago','US Central'],['America/Denver','US Mountain'],['America/Los_Angeles','US Pacific']];
+(function(){var s=$('tz'),h='',known=zones.some(function(z){return z[0]===tz});
+ if(!known)h+='<option value="'+tz+'">Your device ('+tz.replace(/_/g,' ')+')</option>';
+ zones.forEach(function(z){h+='<option value="'+z[0]+'">'+z[1]+'</option>'});s.innerHTML=h;s.value=tz;if(s.value!==tz){s.value='Asia/Kolkata';tz='Asia/Kolkata'}
+ s.onchange=function(){tz=s.value;buildSlots()}})();
+function f12(h,m){var ap=h>=12?'PM':'AM',hh=h%12||12;return hh+':'+(m<10?'0':'')+m+' '+ap}
+function buildSlots(){
+ if(!sel)return;var y=sel.getUTCFullYear(),m=sel.getUTCMonth(),d=sel.getUTCDate(),keep=(document.querySelector('input[name=slot]:checked')||{}).value,h='';
+ for(var hr=11;hr<18;hr++)for(var mn=0;mn<60;mn+=30){
+  var key=hr+':'+mn,utc=new Date(Date.UTC(y,m,d,hr-5,mn-30)),ist=f12(hr,mn)+' IST',main,sub='';
+  if(tz===IST){main=f12(hr,mn)}else{
+   var loc=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:tz}).format(utc),ld=new Intl.DateTimeFormat('en-CA',{timeZone:tz}).format(utc);
+   if(ld!==iso(sel)){loc=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:tz}).format(utc)+', '+loc}
+   main=loc;sub=ist}
+  h+='<label class="slot"><input type="radio" name="slot" value="'+key+'" required'+(keep===key?' checked':'')+' data-ist="'+ist+'" data-local="'+main.replace(/"/g,'')+'"><span>'+main+(sub?'<small>'+sub+'</small>':'')+'</span></label>'}
+ $('slots').innerHTML=h;
+}
+function choose(btn){
+ var parts=btn.getAttribute('data-d').split('-').map(Number);sel=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]));
+ var all=$('days').querySelectorAll('.day');for(var i=0;i<all.length;i++){all[i].classList.remove('on');all[i].setAttribute('aria-pressed','false')}
+ btn.classList.add('on');btn.setAttribute('aria-pressed','true');pen(btn,false);
+ $('pickedText').textContent=longFmt.format(sel);buildSlots();
+ $('thanks').hidden=true;$('bookForm').hidden=false;
+ setTimeout(function(){var p=$('panel');p.classList.add('show');p.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})},reduce?0:600);
+}
+$('days').addEventListener('click',function(e){var b=e.target.closest('.day');if(b&&!b.disabled)choose(b)});
+$('prev').onclick=function(){if(view>0){view--;render()}};
+$('next').onclick=function(){if(view<1){view++;render()}};
+$('change').onclick=function(){$('days').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})};
+$('msgToggle').onclick=function(){var f=$('msgForm');f.classList.toggle('open');if(f.classList.contains('open'))f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})};
+function send(form,done){
+ var btn=form.querySelector('button[type=submit]'),label=btn.textContent;btn.disabled=true;btn.textContent='Sending...';
+ fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}}).then(function(r){
+  if(r.ok){done()}else{form.submit()}}).catch(function(){form.submit()}).then(function(){btn.disabled=false;btn.textContent=label});
+}
+$('bookForm').addEventListener('submit',function(e){
+ e.preventDefault();var s=document.querySelector('input[name=slot]:checked');if(!s||!sel)return;
+ var date=longFmt.format(sel),summary=date+' at '+s.getAttribute('data-ist')+(tz!==IST?' / '+s.getAttribute('data-local')+' '+$('tz').selectedOptions[0].text:'');
+ $('fDate').value=iso(sel);$('fTime').value=s.getAttribute('data-ist');$('fTz').value=tz;$('fLocal').value=s.getAttribute('data-local');$('fSummary').value=summary;
+ var nm=this.elements['name'].value.split(' ')[0],self=this;
+ send(this,function(){self.hidden=true;$('thanksText').textContent='Thank you, '+nm+'. We have your request for '+summary+'. We will confirm by email shortly.';$('thanks').hidden=false;$('thanks').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})});
+});
+$('msgForm').addEventListener('submit',function(e){e.preventDefault();var self=this;send(this,function(){var els=self.querySelectorAll('label,button[type=submit]');for(var i=0;i<els.length;i++)els[i].hidden=true;$('msgThanks').hidden=false})});
+(function(){var any=false,n=new Date(Date.UTC(y0,m0+1,0)).getUTCDate();for(var d=1;d<=n;d++){var dt=new Date(Date.UTC(y0,m0,d));if(dt>=minD&&dt<=maxD&&dt.getUTCDay()!==0){any=true;break}}if(!any)view=1})();
+render();
+})();
+</script>
+</main>
 <footer class="site"><div class="wrap fgrid"><div><a class="flogo" href="/"><img src="/assets/logo-full.png" alt="InCompAd - International Compliance &amp; Advisory" width="190" height="150"></a></div>
 <div><h4>Services</h4><a href="/services#finance">Outsourced Finance Function</a><a href="/services#vat-ct">UAE VAT &amp; Corporate Tax</a><a href="/services#startup">Startup Consultation</a><a href="/services#cfo">Virtual CFO</a><a href="/services">All services</a></div>
 <div><h4>Company</h4><a href="/about">About</a><a href="/blog/">Blogs</a><a href="/faqs">FAQs</a><a href="/connect">Let's Connect</a></div>
