@@ -92,3 +92,5 @@ section[id]{scroll-margin-top:90px}
 
 [hidden]{display:none!important}
 .article h2{font-size:1.5rem;margin:34px 0 10px}.article p.q{font-family:Manrope,sans-serif;font-weight:700;font-size:1.25rem;color:var(--navy);border-left:4px solid var(--em);padding:6px 0 6px 18px;margin:30px 0}
+.post .thumb{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;margin-bottom:16px;border:1px solid var(--line)}
+.article .postimg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto 34px;border-radius:14px;box-shadow:0 20px 40px -22px #060928aa}
